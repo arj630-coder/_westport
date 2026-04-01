@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>St. Vincent Behavioral Health Westport Campus</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f7fa;color:#1f2d3a}
+.header{background:#17324d;color:#fff;padding:20px;text-align:center}
+.container{padding:16px;max-width:900px;margin:0 auto}
+.card{background:#fff;border:1px solid #d7e1ea;border-radius:14px;padding:16px;margin-bottom:16px}
+h2,h3{margin-top:0}
+button{
+  width:100%;padding:14px;margin:8px 0;border:none;border-radius:12px;
+  font-size:16px;font-weight:bold;background:#2f6ea5;color:#fff
+}
+button.secondary{background:#2f8f5b}
+button.light{background:#eaf3fb;color:#17324d;border:1px solid #c9d6e2}
+input,select,textarea{
+  width:100%;padding:12px;margin:6px 0 12px;border:1px solid #c9d6e2;
+  border-radius:10px;font-size:16px;box-sizing:border-box
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hidden{display:none}
+.badge{display:inline-block;background:#eef4fa;color:#17324d;padding:6px 10px;border-radius:999px;margin:4px 4px 0 0;font-size:12px;font-weight:bold}
+.alert{background:#fff1f1;color:#9f2525;border:1px solid #efc3c3;padding:10px;border-radius:10px;margin:10px 0;font-weight:bold}
+.small{font-size:13px;color:#5f6f7f}
+</style>
+</head>
+<body>
+<div class="header">
+  <h2>St. Vincent Behavioral Health Westport Campus</h2>
+  <div>Dining & Nutrition Services</div>
+</div>
+
+<div class="container">
+  <div id="loginScreen" class="card">
+    <h3>Login</h3>
+    <label>Login Type</label>
+    <select id="loginType">
+      <option value="admin">Admin</option>
+      <option value="order">Nursing / Order Only</option>
+    </select>
+
+    <label>Username</label>
+    <input id="username" value="admin">
+
+    <label>Password</label>
+    <input id="password" type="password" value="12345">
+
+    <button onclick="login()">Log In</button>
+    <div class="small">Admin beta login: admin / 12345</div>
+  </div>
+
+  <div id="adminScreen" class="hidden">
+    <div class="card">
+      <h3>Admin Dashboard</h3>
+      <button class="light" onclick="showAdminSection('orders')">Orders</button>
+      <button class="light" onclick="showAdminSection('reports')">Reports</button>
+      <button class="light" onclick="showAdminSection('users')">Users</button>
+      <button class="light" onclick="showAdminSection('menu')">Menu</button>
+      <button onclick="logout()">Log Out</button>
+    </div>
+
+    <div id="adminOrders" class="card">
+      <h3>Orders</h3>
+      <div id="ordersList">No orders yet.</div>
+    </div>
+
+    <div id="adminReports" class="card hidden">
+      <h3>Reports</h3>
+      <div id="reportItems"></div>
+      <div id="reportMods" style="margin-top:12px;"></div>
+    </div>
+
+    <div id="adminUsers" class="card hidden">
+      <h3>Users</h3>
+      <div class="small">Beta users:</div>
+      <div class="badge">admin / 12345</div>
+      <div class="badge">nurse1 / 12345</div>
+    </div>
+
+    <div id="adminMenu" class="card hidden">
+      <h3>Menu Summary</h3>
+      <div class="badge">Breakfast / Lunch / Dinner</div>
+      <div class="badge">8 Allergens</div>
+      <div class="badge">Kosher Logic</div>
+      <div class="badge">Safety Tray</div>
+      <div class="badge">Dessert at Lunch/Dinner</div>
+    </div>
+  </div>
+
+  <div id="orderScreen" class="hidden">
+    <div class="card">
+      <h3>Nursing Order Entry</h3>
+
+      <label>Unit</label>
+      <select id="unit">
+        <option>Unit 1</option>
+        <option>Unit 2</option>
+        <option>Unit 3</option>
+        <option>Unit 4</option>
+      </select>
+
+      <div class="grid2">
+        <div>
+          <label>Room</label>
+          <select id="room"></select>
+        </div>
+        <div>
+          <label>Bed</label>
+          <select id="bed">
+            <option>A</option>
+            <option>B</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Patient Name</label>
+      <input id="patientName">
+
+      <label>Diet Restriction</label>
+      <select id="diet" onchange="toggleKosher()">
+        <option value="">Select</option>
+        <option>Regular</option>
+        <option>Vegetarian</option>
+        <option>Vegan</option>
+        <option>Low Sodium</option>
+        <option>Diabetic / Consistent Carbohydrate</option>
+        <option>Renal</option>
+        <option>Cardiac / Heart Healthy</option>
+        <option>Gluten Restricted</option>
+        <option>Kosher</option>
+      </select>
+
+      <label>Allergens</label>
+      <div class="grid2">
+        <label><input type="checkbox" value="Milk" class="alg"> Milk</label>
+        <label><input type="checkbox" value="Eggs" class="alg"> Eggs</label>
+        <label><input type="checkbox" value="Fish" class="alg"> Fish</label>
+        <label><input type="checkbox" value="Shellfish" class="alg"> Shellfish</label>
+        <label><input type="checkbox" value="Tree Nuts" class="alg"> Tree Nuts</label>
+        <label><input type="checkbox" value="Peanuts" class="alg"> Peanuts</label>
+        <label><input type="checkbox" value="Wheat" class="alg"> Wheat</label>
+        <label><input type="checkbox" value="Soy" class="alg"> Soy</label>
+      </div>
+
+      <label>Safety Tray</label>
+      <select id="safetyTray">
+        <option value="No">No</option>
+        <option value="Yes">Yes</option>
+      </select>
+
+      <label>Meal Date</label>
+      <select id="mealDate">
+        <option>Today</option>
+        <option>Tomorrow</option>
+        <option>Day 2</option>
+      </select>
+
+      <label>Meal Period</label>
+      <select id="mealPeriod" onchange="toggleDessert()">
+        <option value="">Select</option>
+        <option>Breakfast</option>
+        <option>Lunch</option>
+        <option>Dinner</option>
+      </select>
+
+      <div id="kosherBox" class="hidden">
+        <label>Kosher Option</label>
+        <select id="kosherChoice">
+          <option value="">Select</option>
+          <option>Kosher Regular</option>
+          <option>Kosher Vegetarian</option>
+        </select>
+      </div>
+
+      <div id="standardMenu">
+        <label>Main Item</label>
+        <select id="mainItem">
+          <option value="">Select</option>
+          <option>Grilled Chicken</option>
+          <option>Turkey Sandwich</option>
+          <option>Pasta Primavera</option>
+          <option>Garden Salad</option>
+        </select>
+
+        <label>Modifier</label>
+        <select id="modifier">
+          <option value="">None</option>
+          <option>Add Cheese</option>
+          <option>No Cheese</option>
+          <option>Add Gravy</option>
+          <option>No Gravy</option>
+        </select>
+      </div>
+
+      <label>Beverage</label>
+      <select id="beverage">
+        <option value="">Select</option>
+        <option>Water</option>
+        <option>Apple Juice</option>
+        <option>Orange Juice</option>
+        <option>Milk</option>
+        <option>Coffee</option>
+        <option>Hot Tea</option>
+      </select>
+
+      <div id="dessertBox" class="hidden">
+        <label>Dessert</label>
+        <select id="dessert">
+          <option value="">Select</option>
+          <option>Fruit Cup</option>
+          <option>Chocolate Pudding</option>
+          <option>Cookie</option>
+        </select>
+      </div>
+
+      <label>Meal Notes</label>
+      <textarea id="notes"></textarea>
+
+      <button class="secondary" onclick="submitOrder()">Submit Order</button>
+      <button onclick="logout()">Log Out</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let orders = [];
+
+function initRooms() {
+  const room = document.getElementById('room');
+  room.innerHTML = '';
+  for (let i = 1; i <= 20; i++) {
+    const opt = document.createElement('option');
+    opt.textContent = i;
+    opt.value = i;
+    room.appendChild(opt);
+  }
+}
+initRooms();
+
+function login() {
+  const type = document.getElementById('loginType').value;
+  const u = document.getElementById('username').value;
+  const p = document.getElementById('password').value;
+
+  if (type === 'admin') {
+    if (u === 'admin' && p === '12345') {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('adminScreen').classList.remove('hidden');
+      refreshReports();
+      refreshOrders();
+    } else {
+      alert('Invalid admin login');
+    }
+  } else {
+    if ((u === 'nurse1' && p === '12345') || (u && p)) {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('orderScreen').classList.remove('hidden');
+    } else {
+      alert('Invalid nursing login');
+    }
+  }
+}
+
+function logout() {
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('adminScreen').classList.add('hidden');
+  document.getElementById('orderScreen').classList.add('hidden');
+}
+
+function showAdminSection(section) {
+  document.getElementById('adminOrders').classList.add('hidden');
+  document.getElementById('adminReports').classList.add('hidden');
+  document.getElementById('adminUsers').classList.add('hidden');
+  document.getElementById('adminMenu').classList.add('hidden');
+
+  if (section === 'orders') document.getElementById('adminOrders').classList.remove('hidden');
+  if (section === 'reports') document.getElementById('adminReports').classList.remove('hidden');
+  if (section === 'users') document.getElementById('adminUsers').classList.remove('hidden');
+  if (section === 'menu') document.getElementById('adminMenu').classList.remove('hidden');
+}
+
+function toggleKosher() {
+  const diet = document.getElementById('diet').value;
+  const kosherBox = document.getElementById('kosherBox');
+  const standardMenu = document.getElementById('standardMenu');
+  if (diet === 'Kosher') {
+    kosherBox.classList.remove('hidden');
+    standardMenu.classList.add('hidden');
+  } else {
+    kosherBox.classList.add('hidden');
+    standardMenu.classList.remove('hidden');
+  }
+}
+
+function toggleDessert() {
+  const meal = document.getElementById('mealPeriod').value;
+  const dessertBox = document.getElementById('dessertBox');
+  if (meal === 'Lunch' || meal === 'Dinner') {
+    dessertBox.classList.remove('hidden');
+  } else {
+    dessertBox.classList.add('hidden');
+  }
+}
+
+function submitOrder() {
+  const patientName = document.getElementById('patientName').value;
+  const diet = document.getElementById('diet').value;
+  const mealPeriod = document.getElementById('mealPeriod').value;
+  const beverage = document.getElementById('beverage').value;
+
+  if (!patientName || !diet || !mealPeriod || !beverage) {
+    alert('Please complete patient name, diet, meal period, and beverage.');
+    return;
+  }
+
+  const allergens = Array.from(document.querySelectorAll('.alg:checked')).map(x => x.value);
+  const isKosher = diet === 'Kosher';
+  const mainItem = isKosher ? document.getElementById('kosherChoice').value : document.getElementById('mainItem').value;
+  const modifier = isKosher ? '' : document.getElementById('modifier').value;
+  const dessert = (mealPeriod === 'Lunch' || mealPeriod === 'Dinner') ? document.getElementById('dessert').value : '';
+
+  if (!mainItem) {
+    alert('Please select a meal option.');
+    return;
+  }
+
+  const order = {
+    patientName,
+    unit: document.getElementById('unit').value,
+    room: document.getElementById('room').value,
+    bed: document.getElementById('bed').value,
+    diet,
+    allergens,
+    safetyTray: document.getElementById('safetyTray').value,
+    mealDate: document.getElementById('mealDate').value,
+    mealPeriod,
+    mainItem,
+    modifier,
+    beverage,
+    dessert,
+    notes: document.getElementById('notes').value
+  };
+
+  orders.push(order);
+  alert('Order submitted');
+  clearOrderForm();
+}
+
+function clearOrderForm() {
+  document.getElementById('patientName').value = '';
+  document.getElementById('diet').value = '';
+  document.getElementById('mealPeriod').value = '';
+  document.getElementById('beverage').value = '';
+  document.getElementById('mainItem').value = '';
+  document.getElementById('modifier').value = '';
+  document.getElementById('dessert').value = '';
+  document.getElementById('notes').value = '';
+  document.getElementById('kosherChoice').value = '';
+  document.querySelectorAll('.alg').forEach(x => x.checked = false);
+  toggleKosher();
+  toggleDessert();
+}
+
+function refreshOrders() {
+  const box = document.getElementById('ordersList');
+  if (!orders.length) {
+    box.innerHTML = 'No orders yet.';
+    return;
+  }
+  box.innerHTML = orders.map(o => {
+    return '<div class="card">' +
+      (o.safetyTray === 'Yes' ? '<div class="alert">SAFETY TRAY</div>' : '') +
+      '<b>' + o.patientName + '</b><br>' +
+      o.unit + ' / Room ' + o.room + ' / Bed ' + o.bed + '<br>' +
+      o.mealDate + ' / ' + o.mealPeriod + '<br>' +
+      'Diet: ' + o.diet + '<br>' +
+      'Item: ' + o.mainItem + (o.modifier ? ' (' + o.modifier + ')' : '') + '<br>' +
+      'Beverage: ' + o.beverage + '<br>' +
+      (o.dessert ? 'Dessert: ' + o.dessert + '<br>' : '') +
+      (o.allergens.length ? 'Allergens: ' + o.allergens.join(', ') + '<br>' : '') +
+      (o.notes ? 'Notes: ' + o.notes : '') +
+      '</div>';
+  }).join('');
+}
+
+function refreshReports() {
+  const itemCounts = {};
+  const modCounts = {};
+  orders.forEach(o => {
+    itemCounts[o.mainItem] = (itemCounts[o.mainItem] || 0) + 1;
+    if (o.modifier) modCounts[o.modifier] = (modCounts[o.modifier] || 0) + 1;
+  });
+
+  const itemsHtml = Object.keys(itemCounts).length
+    ? '<h4>Popular Items</h4>' + Object.entries(itemCounts).map(([k,v]) => '<div>' + k + ': <b>' + v + '</b></div>').join('')
+    : '<h4>Popular Items</h4><div>No data yet.</div>';
+
+  const modsHtml = Object.keys(modCounts).length
+    ? '<h4>Popular Modifiers</h4>' + Object.entries(modCounts).map(([k,v]) => '<div>' + k + ': <b>' + v + '</b></div>').join('')
+    : '<h4>Popular Modifiers</h4><div>No data yet.</div>';
+
+  document.getElementById('reportItems').innerHTML = itemsHtml;
+  document.getElementById('reportMods').innerHTML = modsHtml;
+}
+
+setInterval(function() {
+  if (!document.getElementById('adminScreen').classList.contains('hidden')) {
+    refreshOrders();
+    refreshReports();
+  }
+}, 1000);
+</script>
+</body>
+</html>
